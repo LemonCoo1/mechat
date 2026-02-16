@@ -1,0 +1,118 @@
+server:
+  port: 8080
+  id: server-local
+
+spring:
+  application:
+    name: mechat-backend
+    profile: dev
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mechat?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 5
+          max-wait: -1ms
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 10
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# MyBatis Plus 配置
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.mechat.*.entity
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+# Netty WebSocket 配置 (已废弃，使用 Socket.IO)
+netty:
+  websocket:
+    host: 0.0.0.0
+    port: 8081
+    path: /ws
+    max-frame-size: 65536
+    heartbeat:
+      interval: 30
+      timeout: 60
+    compression: true
+
+# Socket.IO 配置
+socketio:
+  host: 0.0.0.0
+  port: 9092
+  context-path: /socket.io
+  origin: "*"
+  ping-interval: 30000
+  ping-timeout: 60000
+
+# JWT 配置
+jwt:
+  secret: mechat-secret-key-2024-must-be-at-least-256-bits-long-for-hs256
+  access-token-expire-time: 2592000000  # 30天
+  refresh-token-expire-time: 2592000000  # 30天
+  issuer: mechat
+
+# 文件上传配置
+file:
+  upload-path: /data/upload
+  max-file-size: 100MB
+  allowed-types: jpg,jpeg,png,gif,mp3,mp4,pdf,doc,docx,xls,xlsx,zip
+  oss:
+    enabled: false
+    type: minio  # minio 或 aliyun
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.mechat: DEBUG
+    com.mechat.websocket: DEBUG
+    io.netty: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+  file:
+    name: logs/mechat.log

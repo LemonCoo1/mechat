@@ -1,0 +1,132 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Logs ###
+logs/
+*.log
+
+### Java ###
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+### Maven ###
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+### Flutter ###
+**/flutter/.dart_tool/
+**/flutter/.packages
+**/flutter/.pub/
+**/flutter/.pub-cache/
+**/flutter/.pub/
+**/flutter/build/
+**/flutter/.flutter-plugins
+**/flutter/.flutter-plugins-dependencies
+**/flutter/.flutter-build-cache/
+
+### Flutter - iOS/macOS ###
+**/flutter/ios/.symlinks/
+**/flutter/ios/Pods/
+**/flutter/ios/.last_build_id
+**/flutter/ios/DerivedData/
+**/flutter/ios/Icon?
+**/flutter/ios/*.dSYM.zip
+**/flutter/ios/*.ipa
+**/flutter/ios/*.xcuserstate
+**/flutter/ios/Podfile.lock
+**/flutter/macos/.symlinks/
+**/flutter/macos/Pods/
+**/flutter/macos/.last_build_id
+**/flutter/macos/DerivedData/
+**/flutter/macos/Podfile.lock
+
+### Flutter - Android ###
+**/flutter/android/.gradle/
+**/flutter/android/captures/
+**/flutter/android/gradlew
+**/flutter/android/gradlew.bat
+**/flutter/android/local.properties
+**/flutter/android/**/GeneratedPluginRegistrant.java
+**/flutter/android/key.properties
+**/flutter/android/.externalNativeBuild/
+**/flutter/android/.cxx/
+**/flutter/android/app/google-services.json
+
+### Dart ###
+**/flutter/.dart_tool/
+**/flutter/packages/app/pubspec.lock
+
+### OS generated files ###
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+### Sensitive files ###
+*.env
+*.env.local
+*.env.*.local
+application-prod.yml
+application-prod.properties
+secrets/
+credentials.json
+*.pem
+*.key
+
+### Temporary files ###
+*.swp
+*.swo
+*~
+*.tmp
+*.temp
+
+### IDE
+.claude
+.opencode
+.trae
+.vscode
+logs
